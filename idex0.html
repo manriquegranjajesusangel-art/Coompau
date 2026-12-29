@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coompau</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+    <header>
+        <h1>COOMPAU</h1>
+        <h2>Cooperativa multiactiva</h2>
+        <nav>
+            <a href="#servicios">Servicios</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="servicios">
+            <p>COOMPAU acompaña a sus asociados en El Paujil, Caquetá, con soluciones cercanas,
+                claras y solidarias. Buscamos facilitar el crecimiento diario de cada familia y
+                emprendimiento con trámites sencillos y atención directa.</p>
+
+            <h2>Usuarios y servicios</h2>
+            <p>El portal de usuarios permite consultar información, registrar solicitudes y mantener
+                al día el vínculo con la cooperativa. Cada asociado cuenta con un espacio claro para
+                gestionar sus servicios sin vueltas ni enredos.</p>
+            <p>En créditos ofrecemos líneas pensadas para libre inversión, apoyo productivo y
+                necesidades personales, con plazos y cuotas ajustadas a la capacidad de pago
+                de cada asociado.</p>
+            <p>En protección y seguros brindamos respaldo en SOAT y seguro monetario para cuidar
+                la movilidad, el ahorro y la estabilidad financiera frente a imprevistos del
+                día a día.</p>
+<h3 class="servicio-titulo">Portal de usuarios y ahorro</h3>
+            <p>Espacio pensado para que cada asociado consulte información, gestione sus cuentas de ahorro
+                a la vista y mantenga al día su vínculo con la cooperativa. Un canal cercano para
+                realizar trámites y solicitudes sin vueltas ni enredos. Afiliación desde <span class="dato">$20.000</span></p>
+
+            <h3 class="servicio-titulo">Créditos y financiación</h3>
+            <p>Líneas diseñadas para libre inversión, apoyo productivo, vivienda, motocicletas y
+                maquinaria agrícola. Ofrecemos plazos y cuotas ajustadas a la capacidad de pago de cada
+                asociado para impulsar sus proyectos personales y de trabajo. Financiación hasta <span class="dato">100%</span></p>
+
+            <h3 class="servicio-titulo">Seguros, SOAT y bienestar</h3>
+            <p>
+                Cupos disponibles para afiliación o jornada de atención:
+  <strong id="estado-cupos" class="dato">50 disponibles</strong>
+  <button id="btn-reservar" type="button">Tomar cupo</button>
+            </p>
+    
+        </section>
+        
+    </main>
+
+  <footer id="contacto">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5XXPt1SZzEy8d5js-b31rnaVVdt8KP2XhPsFpS1gCEQ&s" alt="Atención y servicios de Coompau">
+        <p>Atención a asociados en El Paujil, Caquetá.</p>
+        <p>Horario de atención: lunes a viernes de 8:00 a. m. a 5:00 p. m.</p>
+    </footer>
+    <script>
+        const contadorElemento = document.getElementById('estado-cupos');
+        const botonTomar = document.getElementById('btn-reservar');
+        // Toma el número inicial (50) del texto "50 disponibles"
+        let cuposDisponibles = parseInt(contadorElemento.textContent, 10);
+
+        botonTomar.addEventListener('click', () => {
+            if (cuposDisponibles > 0) {
+                cuposDisponibles--;
+                contadorElemento.textContent = `${cuposDisponibles} disponibles`;
+            }
+            if (cuposDisponibles === 0) {
+                botonTomar.disabled = true;
+                botonTomar.textContent = 'Sin cupos';
+            }
+        });
+    </script>
+
+</body>
+
+</html>

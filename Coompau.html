@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COOMPAU</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Configuración de paleta corporativa basada en el logo oficial de COOMPAU -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        coompau: {
+                            dark: '#006B2E',     // Verde bosque profundo del fondo del logo
+                            primary: '#00873B',  // Verde institucional principal
+                            hover: '#005624',    // Verde oscuro para estados activos
+                            lime: '#95C93D',     // Verde lima de los pinos cooperativos
+                            light: '#F0F9F3',    // Verde muy suave para fondos alternos
+                            border: '#D1EAD9'    // Borde sutil verde
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans text-slate-800 bg-white antialiased selection:bg-coompau-primary selection:text-white">
+
+    <!-- ==================== BARRA SUPERIOR DE CONTACTO ==================== -->
+    <div class="bg-coompau-dark text-white text-xs sm:text-sm py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-4">
+                <span class="flex items-center gap-1.5">
+                    <i class="fa-solid fa-location-dot text-coompau-lime"></i>
+                    El Paujil, Caquetá - Colombia
+                </span>
+                <span class="hidden md:inline text-white/40">|</span>
+                <span class="hidden md:flex items-center gap-1.5">
+                    <i class="fa-regular fa-clock text-coompau-lime"></i>
+                    Lun - Vie: 8:00 a.m. - 5:00 p.m.
+                </span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="tel:3215898914" class="hover:text-coompau-lime transition flex items-center gap-1.5 font-medium">
+                    <i class="fa-solid fa-phone"></i> 321 589 8914
+                </a>
+                <a href="https://wa.me/573215898914?text=Hola%20COOMPAU,%20deseo%20recibir%20informaci%C3%B3n%20sobre%20sus%20servicios." target="_blank" rel="noopener noreferrer" class="bg-coompau-lime text-coompau-dark font-bold px-3 py-0.5 rounded-full hover:bg-white transition flex items-center gap-1.5">
+                    <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp Directo
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== NAVEGACIÓN PRINCIPAL ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-coompau-border shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo COOMPAU (Vectorial fiel a la imagen oficial) -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 rounded-xl overflow-hidden shadow-sm border border-coompau-border group-hover:scale-105 transition-transform shrink-0">
+                        <!-- SVG fiel al isotipo C y P con los dos pinos cooperativos -->
+                        <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Oficial COOMPAU">
+                            <rect width="200" height="200" rx="18" fill="#00873B"/>
+                            <!-- Letra C -->
+                            <path d="M 88 55 L 62 55 C 37 55 24 72 24 96 C 24 120 37 137 62 137 L 88 137 L 88 116 L 64 116 C 50 116 44 108 44 96 C 44 84 50 76 64 76 L 88 76 Z" fill="#FFFFFF"/>
+                            <!-- Letra P -->
+                            <path d="M 94 166 L 94 96 C 94 69 112 52 138 52 C 164 52 178 69 178 95 C 178 121 164 137 138 137 L 122 137 L 122 117 L 136 117 C 150 117 157 108 157 95 C 157 82 150 73 136 73 C 122 73 114 82 114 96 L 114 166 Z" fill="#FFFFFF"/>
+                            <!-- Pino izquierdo (dentro de C) -->
+                            <path d="M 66 74 L 51 104 L 62 104 L 62 112 L 70 112 L 70 104 L 81 104 Z" fill="#95C93D"/>
+                            <polygon points="66,83 57,99 75,99" fill="#00873B"/>
+                            <!-- Pino derecho (dentro de P) -->
+                            <path d="M 136 74 L 121 104 L 132 104 L 132 112 L 140 112 L 140 104 L 151 104 Z" fill="#95C93D"/>
+                            <polygon points="136,83 127,99 145,99" fill="#00873B"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block text-2xl font-extrabold tracking-tight text-coompau-dark leading-none">COOMPAU</span>
+                        <span class="block text-[11px] font-semibold uppercase tracking-wider text-coompau-primary mt-0.5">Cooperativa Multiactiva</span>
+                    </div>
+                </a>
+
+                <!-- Menú Desktop -->
+                <nav class="hidden lg:flex items-center gap-7 font-medium text-slate-700">
+                    <a href="#inicio" class="hover:text-coompau-primary transition py-2">Inicio</a>
+                    <a href="#especialidades" class="hover:text-coompau-primary transition py-2">Especialidades</a>
+                    <a href="#simulador" class="hover:text-coompau-primary transition py-2">Simulador de Crédito</a>
+                    <a href="#nosotros" class="hover:text-coompau-primary transition py-2">Nosotros</a>
+                    <a href="#contacto" class="hover:text-coompau-primary transition py-2">Contacto</a>
+                </nav>
+
+                <!-- Botones CTA Desktop -->
+                <div class="hidden sm:flex items-center gap-3">
+                    <a href="#simulador" class="text-coompau-primary border border-coompau-primary hover:bg-coompau-light font-semibold px-4 py-2.5 rounded-xl text-sm transition">
+                        Simular Cuota
+                    </a>
+                    <a href="https://wa.me/573215898914?text=Hola%20COOMPAU,%20quiero%20asociarme%20o%20solicitar%20informaci%C3%B3n." target="_blank" rel="noopener noreferrer" class="bg-coompau-primary hover:bg-coompau-dark text-white font-semibold px-5 py-2.5 rounded-xl text-sm shadow-sm transition flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-base"></i> Asesoría en Línea
+                    </a>
+                </div>
+
+                <!-- Botón Menú Móvil -->
+                <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" class="lg:hidden p-2.5 rounded-xl text-coompau-dark hover:bg-coompau-light transition">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-coompau-border px-4 pt-3 pb-5 space-y-2 shadow-lg">
+            <a href="#inicio" class="mobile-link block px-4 py-3 rounded-xl font-medium text-slate-700 hover:bg-coompau-light hover:text-coompau-primary">Inicio</a>
+            <a href="#especialidades" class="mobile-link block px-4 py-3 rounded-xl font-medium text-slate-700 hover:bg-coompau-light hover:text-coompau-primary">Nuestras Especialidades</a>
+            <a href="#simulador" class="mobile-link block px-4 py-3 rounded-xl font-medium text-slate-700 hover:bg-coompau-light hover:text-coompau-primary">Simulador de Crédito</a>
+            <a href="#nosotros" class="mobile-link block px-4 py-3 rounded-xl font-medium text-slate-700 hover:bg-coompau-light hover:text-coompau-primary">Sobre COOMPAU</a>
+            <a href="#contacto" class="mobile-link block px-4 py-3 rounded-xl font-medium text-slate-700 hover:bg-coompau-light hover:text-coompau-primary">Contacto y Ubicación</a>
+            <div class="pt-2 flex flex-col gap-2">
+                <a href="https://wa.me/573215898914?text=Hola%20COOMPAU,%20deseo%20informaci%C3%B3n%20sobre%20sus%20servicios." target="_blank" rel="noopener noreferrer" class="w-full text-center bg-coompau-primary text-white font-semibold py-3 rounded-xl flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Escribir al +57 321 589 8914
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== SECCIÓN HERO / PRINCIPAL ==================== -->
+    <section id="inicio" class="relative bg-gradient-to-br from-coompau-dark via-coompau-primary to-[#009944] text-white overflow-hidden">
+        <!-- Patrón decorativo sutil -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid-pattern)"/>
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Columna de texto principal -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/25 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-coompau-lime">
+                        <i class="fa-solid fa-seedling"></i>
+                        <span>Impulsando el desarrollo de El Paujil y el Caquetá</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-tight leading-tight">
+                        Soluciones financieras, comerciales y de bienestar <span class="text-coompau-lime">a tu alcance.</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-white/90 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        En <strong>COOMPAU</strong> respaldamos tus proyectos personales, familiares y productivos con créditos ágiles, ahorro seguro, maquinaria agrícola, motocicletas, SOAT y acompañamiento integral.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#especialidades" class="w-full sm:w-auto bg-white text-coompau-dark hover:bg-coompau-lime hover:text-coompau-dark font-bold px-7 py-4 rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+                            <span>Explorar Especialidades</span>
+                            <i class="fa-solid fa-arrow-down"></i>
+                        </a>
+                        <a href="https://wa.me/573215898914?text=Hola%20COOMPAU,%20me%20gustar%C3%ADa%20hablar%20con%20un%20asesor." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-coompau-dark/60 hover:bg-coompau-dark border border-white/30 text-white font-semibold px-7 py-4 rounded-xl transition flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-xl text-coompau-lime"></i>
+                            <span>Contactar Asesor</span>
+                        </a>
+                    </div>
+
+                    <!-- Indicadores de confianza -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/20 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-coompau-lime">4 Áreas</p>
+                            <p class="text-xs sm:text-sm text-white/80">De atención integral</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-white">100%</p>
+                            <p class="text-xs sm:text-sm text-white/80">Compromiso regional</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-coompau-lime">Ágil</p>
+                            <p class="text-xs sm:text-sm text-white/80">Aprobación y respaldo</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta visual destacada con el emblema principal de COOMPAU -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="bg-white text-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-coompau-lime/40 max-w-md w-full">
+                        <div class="flex flex-col items-center text-center">
+                            <!-- Emblema Principal COOMPAU -->
+                            <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl shadow-md mb-5 overflow-hidden">
+                                <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Emblema Principal COOMPAU">
+                                    <rect width="200" height="200" fill="#00873B"/>
+                                    <path d="M 88 55 L 62 55 C 37 55 24 72 24 96 C 24 120 37 137 62 137 L 88 137 L 88 116 L 64 116 C 50 116 44 108 44 96 C 44 84 50 76 64 76 L 88 76 Z" fill="#FFFFFF"/>
+                                    <path d="M 94 166 L 94 96 C 94 69 112 52 138 52 C 164 52 178 69 178 95 C 178 121 164 137 138 137 L 122 137 L 122 117 L 136 117 C 150 117 157 108 157 95 C 157 82 150 73 136 73 C 122 73 114 82 114 96 L 114 166 Z" fill="#FFFFFF"/>
+                                    <path d="M 66 74 L 51 104 L 62 104 L 62 112 L 70 112 L 70 104 L 81 104 Z" fill="#95C93D"/>
+                                    <polygon points="66,83 57,99 75,99" fill="#00873B"/>
+                                    <path d="M 136 74 L 121 104 L 132 104 L 132 112 L 140 112 L 140 104 L 151 104 Z" fill="#95C93D"/>
+                                    <polygon points="136,83 127,99 145,99" fill="#00873B"/>
+                                </svg>
+                            </div>
+                            <h2 class="text-xl font-extrabold text-coompau-dark">¿Qué necesitas hoy?</h2>
+                            <p class="text-sm text-slate-600 mt-1 mb-5">Selecciona un acceso rápido para atención inmediata:</p>
+                            
+                            <div class="w-full space-y-2.5 text-left">
+                                <a href="#simulador" class="flex items-center justify-between p-3.5 rounded-xl bg-coompau-light hover:bg-coompau-primary hover:text-white text-coompau-dark font-semibold text-sm transition group">
+                                    <span class="flex items-center gap-3">
+                                        <i class="fa-solid fa-calculator text-coompau-primary group-hover:text-coompau-lime"></i>
+                                        Calcular cuota de crédito
+                                    </span>
+                                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                                </a>
+                                <a href="https://wa.me/573215898914?text=Hola%20COOMPAU,%20deseo%20cotizar%20mi%20SOAT." target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-xl bg-coompau-light hover:bg-coompau-primary hover:text-white text-coompau-dark font-semibold text-sm transition group">
+                                    <span class="flex items-center gap-3">
+                                        <i class="fa-solid fa-motorcycle text-coompau-primary group-hover:text-coompau-lime"></i>
+                                        Expedición rápida de SOAT
+                                    </span>
+                                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                                </a>
+                                <a href="https://wa.me/573215898914?text=Hola%20COOMPAU,%20quiero%20informaci%C3%B3n%20sobre%20Maquinaria%20Agr%C3%ADcola%20o%20Motocicletas." target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-xl bg-coompau-light hover:bg-coompau-primary hover:text-white text-coompau-dark font-semibold text-sm transition group">
+                                    <span class="flex items-center gap-3">
+                                        <i class="fa-solid fa-tractor text-coompau-primary group-hover:text-coompau-lime"></i>
+                                        Maquinaria agrícola y motos
+                                    </span>
+                                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECCIÓN DE ESPECIALIDADES / PORTAFOLIO ==================== -->
+    <section id="especialidades" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Encabezado de sección -->
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-coompau-primary font-bold text-sm uppercase tracking-wider">Portafolio de Especialidades</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Nuestros Servicios Integrales</h2>
+                <p class="text-slate-600 mt-3 text-base sm:text-lg">
+                    Diseñamos líneas de atención especializadas para acompañar el crecimiento económico, productivo y familiar de nuestros asociados en El Paujil.
+                </p>
+            </div>
+
+            <!-- Filtros interactivos por categoría -->
+            <div class="flex flex-wrap justify-center gap-2.5 mb-12" role="tablist" aria-label="Filtrar especialidades">
+                <button type="button" data-filter="todos" class="filter-btn active bg-coompau-primary text-white font-semibold px-5 py-2.5 rounded-xl text-sm shadow-sm transition">
+                    Todas las Especialidades
+                </button>
+                <button type="button" data-filter="creditos" class="filter-btn bg-coompau-light text-coompau-dark hover:bg-coompau-primary/10 font-semibold px-5 py-2.5 rounded-xl text-sm transition">
+                    <i class="fa-solid fa-hand-holding-dollar mr-1.5"></i> Créditos y Préstamos
+                </button>
+                <button type="button" data-filter="ahorro" class="filter-btn bg-coompau-light text-coompau-dark hover:bg-coompau-primary/10 font-semibold px-5 py-2.5 rounded-xl text-sm transition">
+                    <i class="fa-solid fa-piggy-bank mr-1.5"></i> Ahorro
+                </button>
+                <button type="button" data-filter="comercio" class="filter-btn bg-coompau-light text-coompau-dark hover:bg-coompau-primary/10 font-semibold px-5 py-2.5 rounded-xl text-sm transition">
+                    <i class="fa-solid fa-tractor mr-1.5"></i> Comercio y Transporte
+                </button>
+                <button type="button" data-filter="bienestar" class="filter-btn bg-coompau-light text-coompau-dark hover:bg-coompau-primary/10 font-semibold px-5 py-2.5 rounded-xl text-sm transition">
+                    <i class="fa-solid fa-heart-pulse mr-1.5"></i> Bienestar y Apoyo
+                </button>
+            </div>
+
+            <!-- Grid de Tarjetas de Especialidades -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+                <!-- 1. CRÉDITOS Y PRÉSTAMOS -->
+                <article data-category="creditos" class="service-card bg-white rounded-3xl border-2 border-coompau-border hover:border-coompau-primary p-7 sm:p-8 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-4 mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-coompau-light text-coompau-primary flex items-center justify-center text-2xl shrink-0">
+                                <i class="fa-solid fa-hand-holding-dollar"></i>
+                            </div>
+                            <span class="bg-coompau-light text-coompau-dark text-xs font-bold px-3 py-1 rounded-full">Financiación Ágil</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-3">Créditos y Préstamos</h3>
+                        <p class="text-slate-600 text-sm sm:text-base mb-6">
+                            Impulsamos tus metas personales, comerciales y emprendimientos con tasas competitivas y plazos flexibles ajustados a tu capacidad de pago.
+                        </p>
+                        <ul class="space-y-3 mb-8 text-sm sm:text-base text-slate-700">
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-coompau-primary mt-1"></i>
+                                <span><strong>Préstamos populares de consumo:</strong> Libre inversión para gastos familiares, educación o mejoras del hogar.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-coompau-primary mt-1"></i>
+                                <span><strong>Créditos comerciales:</strong> Capital de trabajo e inversión para fortalecer negocios locales.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-coompau-primary mt-1"></i>
+                                <span><strong>Microcréditos:</strong> Apoyo directo a pequeños productores, comerciantes y emprendedores.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-coompau-primary mt-1"></i>
+                                <span><strong>Convenios comerciales:</strong> Alianzas estratégicas con facilidades de pago exclusivas.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-3 pt-4 border-t border-slate-100">
+                        <a href="#simulador" class="flex-1 text-center bg-coompau-light hover:bg-coompau-primary/15 text-coompau-dark font-semibold py-3 px-4 rounded-xl text-sm transition">
+                            Simular Crédito
+                        </a>
+                        <a href="https://wa.me/573215898914?text=Hola%20COOMPAU,%20me%20interesa%20informaci%C3%B3n%20sobre%20Cr%C3%A9ditos%20y%20Pr%C3%A9stamos." target="_blank" rel="noopener noreferrer" class="flex-1 text-center bg-coompau-primary hover:bg-coompau-dark text-white font-semibold py-3 px-4 rounded-xl text-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp"></i> Solicitar Asesoría
+                        </a>
+                    </div>
+                </article>
+
+                <!-- 2. AHORRO -->
+                <article data-category="ahorro" class="service-card bg-white rounded-3xl border-2 border-coompau-border hover:border-coompau-primary p-7 sm:p-8 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-4 mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-coompau-light text-coompau-primary flex items-center justify-center text-2xl shrink-0">
+                                <i class="fa-solid fa-piggy-bank"></i>
+                            </div>
+                            <span class="bg-coompau-light text-coompau-dark text-xs font-bold px-3 py-1 rounded-full">Disponibilidad Total</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-3">Ahorro a la Vista</h3>
+                        <p class="text-slate-600 text-sm sm:text-base mb-6">
+                            Construye tu respaldo financiero con total seguridad y disponibilidad inmediata de tu dinero cuando más lo necesites.
+                        </p>
+                        <ul class="space-y-3 mb-8 text-sm sm:text-base text-slate-700">
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-coompau-primary mt-1"></i>
+                                <span><strong>Cuentas de ahorro a la vista:</strong> Manejo sencillo y transparente de tus recursos personales o familiares.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-coompau-primary mt-1"></i>
+                                <span><strong>Acceso inmediato:</strong> Retiros y depósitos ágiles sin ataduras ni esperas innecesarias.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-coompau-primary mt-1"></i>
+                                <span><strong>Cultura del ahorro solidario:</strong> Fortalece tu historial dentro de la cooperativa para acceder a mayores beneficios.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100">
+                        <a href="https://wa.me/573215898914?text=Hola%20COOMPAU,%20quiero%20abrir%20una%20Cuenta%20de%20Ahorro%20a%20la%20Vista." target="_blank" rel="noopener noreferrer" class="w-full text-center bg-coompau-primary hover:bg-coompau-dark text-white font-semibold py-3 px-4 rounded-xl text-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp"></i> Abrir Cuenta de Ahorro
+                        </a>
+                    </div>
+                </article>
+
+                <!-- 3. COMERCIO Y TRANSPORTE -->
+                <article data-category="comercio" class="service-card bg-white rounded-3xl border-2 border-coompau-border hover:border-coompau-primary p-7 sm:p-8 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-4 mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-coompau-light text-coompau-primary flex items-center justify-center text-2xl shrink-0">
+                                <i class="fa-solid fa-tractor"></i>
+                            </div>
+                            <span class="bg-coompau-light text-coompau-dark text-xs font-bold px-3 py-1 rounded-full">Campo y Movilidad</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-3">Comercio y Transporte</h3>
+                        <p class="text-slate-600 text-sm sm:text-base mb-6">
+                            Equipamos tu trabajo en el campo y tu movilidad diaria en El Paujil con respaldo comercial y opciones de financiación directa.
+                        </p>
+                        <ul class="space-y-3 mb-8 text-sm sm:text-base text-slate-700">
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-coompau-primary mt-1"></i>
+                                <span><strong>Venta de motocicletas:</strong> Modelos ideales para el transporte urbano y rural con facilidad de adquisición.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-coompau-primary mt-1"></i>
+                                <span><strong>Maquinaria agrícola:</strong> Equipos y herramientas para potenciar la productividad agropecuaria de la región.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-coompau-primary mt-1"></i>
+                                <span><strong>Venta de SOAT:</strong> Expedición rápida y segura de tu Seguro Obligatorio de Accidentes de Tránsito.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100">
+                        <a href="https://wa.me/573215898914?text=Hola%20COOMPAU,%20deseo%20cotizar%20Motocicletas,%20Maquinaria%20Agr%C3%ADcola%20o%20SOAT." target="_blank" rel="noopener noreferrer" class="w-full text-center bg-coompau-primary hover:bg-coompau-dark text-white font-semibold py-3 px-4 rounded-xl text-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp"></i> Cotizar Vehículos, Maquinaria o SOAT
+                        </a>
+                    </div>
+                </article>
+
+                <!-- 4. BIENESTAR Y APOYO -->
+                <article data-category="bienestar" class="service-card bg-white rounded-3xl border-2 border-coompau-border hover:border-coompau-primary p-7 sm:p-8 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-4 mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-coompau-light text-coompau-primary flex items-center justify-center text-2xl shrink-0">
+                                <i class="fa-solid fa-heart-pulse"></i>
+                            </div>
+                            <span class="bg-coompau-light text-coompau-dark text-xs font-bold px-3 py-1 rounded-full">Protección Familiar</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-3">Bienestar y Apoyo Comunitario</h3>
+                        <p class="text-slate-600 text-sm sm:text-base mb-6">
+                            Cuidamos lo más importante: tu tranquilidad legal, el respaldo para tu familia y la integración social de nuestra comunidad.
+                        </p>
+                        <ul class="space-y-3 mb-8 text-sm sm:text-base text-slate-700">
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-coompau-primary mt-1"></i>
+                                <span><strong>Asesoría jurídica:</strong> Orientación y acompañamiento legal profesional para nuestros asociados.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-coompau-primary mt-1"></i>
+                                <span><strong>Póliza funeraria:</strong> Cobertura exequial integral para proteger a tu núcleo familiar en momentos difíciles.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-coompau-primary mt-1"></i>
+                                <span><strong>Recreación y deporte comunitario:</strong> Jornadas culturales, deportivas y sociales que fortalecen el tejido comunitario.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100">
+                        <a href="https://wa.me/573215898914?text=Hola%20COOMPAU,%20me%20gustar%C3%ADa%20conocer%20los%20servicios%20de%20Asesor%C3%ADa%20Jur%C3%ADdica,%20P%C3%B3liza%20Funeraria%20y%20Bienestar." target="_blank" rel="noopener noreferrer" class="w-full text-center bg-coompau-primary hover:bg-coompau-dark text-white font-semibold py-3 px-4 rounded-xl text-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp"></i> Consultar Coberturas y Beneficios
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SIMULADOR INTERACTIVO DE CRÉDITO ==================== -->
+    <section id="simulador" class="py-20 bg-coompau-light border-y border-coompau-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-coompau-primary font-bold text-sm uppercase tracking-wider">Herramienta en Línea</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Simulador Rápido de Crédito</h2>
+                <p class="text-slate-600 mt-3 text-base">
+                    Calcula una cuota mensual estimada según la línea de crédito que necesites y envíala directamente a un asesor de COOMPAU por WhatsApp.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-lg border border-coompau-border overflow-hidden max-w-5xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <!-- Controles del simulador -->
+                    <div class="lg:col-span-7 p-6 sm:p-10 space-y-7">
+                        <!-- Selector de Línea de Crédito -->
+                        <div>
+                            <label for="credit-type" class="block text-sm font-bold text-slate-800 mb-2">
+                                1. Selecciona la línea de crédito
+                            </label>
+                            <select id="credit-type" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-800 font-medium focus:border-coompau-primary focus:ring-2 focus:ring-coompau-primary/20 outline-none">
+                                <option value="consumo" data-rate="1.6">Préstamo Popular de Consumo</option>
+                                <option value="comercial" data-rate="1.5">Crédito Comercial</option>
+                                <option value="microcredito" data-rate="1.8">Microcrédito Productivo</option>
+                                <option value="vehiculos" data-rate="1.4">Financiación Motos / Maquinaria Agrícola</option>
+                            </select>
+                        </div>
+
+                        <!-- Control deslizante de Monto -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="amount-range" class="text-sm font-bold text-slate-800">2. Monto a solicitar (COP)</label>
+                                <span id="amount-display" class="text-lg sm:text-xl font-extrabold text-coompau-primary">$ 3.000.000</span>
+                            </div>
+                            <input id="amount-range" type="range" min="500000" max="30000000" step="500000" value="3000000" class="w-full h-2.5 bg-coompau-light rounded-lg appearance-none cursor-pointer accent-coompau-primary">
+                            <div class="flex justify-between text-xs text-slate-400 mt-1.5 font-medium">
+                                <span>$ 500.000</span>
+                                <span>$ 15.000.000</span>
+                                <span>$ 30.000.000</span>
+                            </div>
+                        </div>
+
+                        <!-- Control deslizante de Plazo -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="months-range" class="text-sm font-bold text-slate-800">3. Plazo en meses</label>
+                                <span id="months-display" class="text-lg sm:text-xl font-extrabold text-coompau-primary">12 meses</span>
+                            </div>
+                            <input id="months-range" type="range" min="3" max="48" step="3" value="12" class="w-full h-2.5 bg-coompau-light rounded-lg appearance-none cursor-pointer accent-coompau-primary">
+                            <div class="flex justify-between text-xs text-slate-400 mt-1.5 font-medium">
+                                <span>3 meses</span>
+                                <span>24 meses</span>
+                                <span>48 meses</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel de Resultado -->
+                    <div class="lg:col-span-5 bg-coompau-dark text-white p-6 sm:p-10 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block bg-white/15 text-coompau-lime text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-4">
+                                Resultado Estimado
+                            </span>
+                            <p class="text-sm text-white/80">Cuota mensual aproximada:</p>
+                            <p id="monthly-payment" class="text-3xl sm:text-4xl font-extrabold text-white mt-1 mb-6">$ 276.430</p>
+
+                            <div class="space-y-3 text-sm border-t border-white/15 pt-5">
+                                <div class="flex justify-between">
+                                    <span class="text-white/75">Línea elegida:</span>
+                                    <span id="summary-line" class="font-semibold text-right">Consumo Popular</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-white/75">Monto solicitado:</span>
+                                    <span id="summary-amount" class="font-semibold">$ 3.000.000</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-white/75">Plazo elegido:</span>
+                                    <span id="summary-months" class="font-semibold">12 meses</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 space-y-3">
+                            <a id="whatsapp-sim-btn" href="https://wa.me/573215898914" target="_blank" rel="noopener noreferrer" class="w-full bg-coompau-lime hover:bg-white text-coompau-dark font-bold py-3.5 px-5 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-sm sm:text-base">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                                <span>Solicitar esta simulación</span>
+                            </a>
+                            <p class="text-[11px] text-white/65 leading-snug text-center">
+                                *Valores de referencia informativos sujetos a estudio de crédito y políticas vigentes de COOMPAU.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECCIÓN NOSOTROS / VALORES COOPERATIVOS ==================== -->
+    <section id="nosotros" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="text-coompau-primary font-bold text-sm uppercase tracking-wider">Identidad Cooperativa</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+                        Crecemos junto a la gente de <span class="text-coompau-primary">El Paujil, Caquetá</span>
+                    </h2>
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+                        En <strong>COOMPAU</strong> creemos en la economía solidaria como motor de transformación social. Trabajamos cada día para brindar soluciones reales que fortalezcan el ahorro, faciliten el acceso al crédito responsable y apoyen la productividad del campo y el comercio local.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="p-4 rounded-2xl bg-coompau-light border border-coompau-border">
+                            <i class="fa-solid fa-handshake text-coompau-primary text-xl mb-2"></i>
+                            <h3 class="font-bold text-slate-900">Cercanía y Confianza</h3>
+                            <p class="text-sm text-slate-600 mt-1">Atención humana y personalizada para cada asociado y su familia.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-coompau-light border border-coompau-border">
+                            <i class="fa-solid fa-people-group text-coompau-primary text-xl mb-2"></i>
+                            <h3 class="font-bold text-slate-900">Impacto Comunitario</h3>
+                            <p class="text-sm text-slate-600 mt-1">Fomentamos el deporte, la recreación y el bienestar social en el municipio.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pasos para asociarse o solicitar servicios -->
+                <div class="lg:col-span-6">
+                    <div class="bg-coompau-light rounded-3xl p-7 sm:p-9 border border-coompau-border">
+                        <h3 class="text-2xl font-extrabold text-coompau-dark mb-6">¿Cómo acceder a nuestros servicios?</h3>
+                        <div class="space-y-6">
+                            <div class="flex gap-4">
+                                <div class="w-10 h-10 rounded-full bg-coompau-primary text-white font-bold flex items-center justify-center shrink-0">1</div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 text-base sm:text-lg">Contáctanos o visítanos</h4>
+                                    <p class="text-sm text-slate-600 mt-0.5">Escríbenos al WhatsApp <strong>+57 321 589 8914</strong> o acércate a nuestra oficina en El Paujil, Caquetá.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="w-10 h-10 rounded-full bg-coompau-primary text-white font-bold flex items-center justify-center shrink-0">2</div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 text-base sm:text-lg">Recibe asesoría personalizada</h4>
+                                    <p class="text-sm text-slate-600 mt-0.5">Te orientamos según tu necesidad: crédito, ahorro a la vista, SOAT, maquinaria, motos o pólizas.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="w-10 h-10 rounded-full bg-coompau-primary text-white font-bold flex items-center justify-center shrink-0">3</div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 text-base sm:text-lg">Disfruta los beneficios COOMPAU</h4>
+                                    <p class="text-sm text-slate-600 mt-0.5">Accede a respaldo financiero, asesoría jurídica y actividades comunitarias como parte de nuestra cooperativa.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECCIÓN DE CONTACTO Y FORMULARIO ==================== -->
+    <section id="contacto" class="py-20 bg-coompau-light border-t border-coompau-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <!-- Información directa -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="text-coompau-primary font-bold text-sm uppercase tracking-wider">Canales de Atención</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Estamos listos para atenderte</h2>
+                        <p class="text-slate-600 mt-3 text-base">
+                            Comunícate con nuestro equipo en El Paujil, Caquetá. Te responderemos con gusto para resolver tus inquietudes.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- Teléfono -->
+                        <div class="bg-white p-5 rounded-2xl border border-coompau-border flex items-center gap-4 shadow-sm">
+                            <div class="w-12 h-12 rounded-xl bg-coompau-light text-coompau-primary flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-phone-volume"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold uppercase text-slate-400">Línea Telefónica</p>
+                                <a href="tel:3215898914" class="text-lg font-extrabold text-slate-900 hover:text-coompau-primary transition">321 589 8914</a>
+                            </div>
+                        </div>
+
+                        <!-- WhatsApp -->
+                        <div class="bg-white p-5 rounded-2xl border border-coompau-border flex items-center gap-4 shadow-sm">
+                            <div class="w-12 h-12 rounded-xl bg-coompau-light text-coompau-primary flex items-center justify-center text-2xl shrink-0">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold uppercase text-slate-400">WhatsApp Oficial</p>
+                                <a href="https://wa.me/573215898914" target="_blank" rel="noopener noreferrer" class="text-lg font-extrabold text-slate-900 hover:text-coompau-primary transition">+57 321 589 8914</a>
+                            </div>
+                        </div>
+
+                        <!-- Ubicación -->
+                        <div class="bg-white p-5 rounded-2xl border border-coompau-border flex items-center gap-4 shadow-sm">
+                            <div class="w-12 h-12 rounded-xl bg-coompau-light text-coompau-primary flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold uppercase text-slate-400">Ubicación</p>
+                                <p class="text-lg font-extrabold text-slate-900">El Paujil, Caquetá</p>
+                                <p class="text-xs text-slate-500">Colombia</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulario de solicitud que conecta directo con WhatsApp -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white rounded-3xl p-7 sm:p-10 shadow-md border border-coompau-border">
+                        <h3 class="text-2xl font-bold text-slate-900 mb-2">Envíanos tu consulta rápida</h3>
+                        <p class="text-sm text-slate-600 mb-6">Completa tus datos y te conectaremos al instante con un asesor en WhatsApp con tu solicitud lista.</p>
+
+                        <form id="contact-form" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="user-name" class="block text-sm font-semibold text-slate-700 mb-1.5">Nombre completo *</label>
+                                    <input type="text" id="user-name" required placeholder="Ej. Carlos Andrés Pérez" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-800 focus:border-coompau-primary focus:ring-2 focus:ring-coompau-primary/20 outline-none">
+                                </div>
+                                <div>
+                                    <label for="user-phone" class="block text-sm font-semibold text-slate-700 mb-1.5">Tu celular / WhatsApp *</label>
+                                    <input type="tel" id="user-phone" required placeholder="Ej. 310 000 0000" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-800 focus:border-coompau-primary focus:ring-2 focus:ring-coompau-primary/20 outline-none">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="user-service" class="block text-sm font-semibold text-slate-700 mb-1.5">Especialidad de interés *</label>
+                                <select id="user-service" required class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-800 focus:border-coompau-primary focus:ring-2 focus:ring-coompau-primary/20 outline-none">
+                                    <option value="Créditos y Préstamos (Consumo, Comercial, Microcrédito)">Créditos y Préstamos (Consumo, Comercial, Microcrédito)</option>
+                                    <option value="Cuenta de Ahorro a la Vista">Cuenta de Ahorro a la Vista</option>
+                                    <option value="Venta de Motocicletas">Venta de Motocicletas</option>
+                                    <option value="Maquinaria Agrícola">Maquinaria Agrícola</option>
+                                    <option value="Expedición de SOAT">Expedición de SOAT</option>
+                                    <option value="Asesoría Jurídica">Asesoría Jurídica</option>
+                                    <option value="Póliza Funeraria">Póliza Funeraria</option>
+                                    <option value="Recreación y Deporte Comunitario">Recreación y Deporte Comunitario</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="user-message" class="block text-sm font-semibold text-slate-700 mb-1.5">Mensaje o detalle adicional</label>
+                                <textarea id="user-message" rows="3" placeholder="Cuéntanos brevemente qué necesitas..." class="w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-800 focus:border-coompau-primary focus:ring-2 focus:ring-coompau-primary/20 outline-none"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full bg-coompau-primary hover:bg-coompau-dark text-white font-bold py-4 px-6 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-base">
+                                <i class="fa-brands fa-whatsapp text-xl text-coompau-lime"></i>
+                                <span>Enviar Solicitud por WhatsApp</span>
+                            </button>
+                        </form>
+
+                        <!-- Caja de confirmación visual -->
+                        <div id="form-feedback" class="hidden mt-4 p-4 rounded-xl bg-coompau-light border border-coompau-primary text-coompau-dark text-sm font-medium">
+                            <i class="fa-solid fa-circle-check text-coompau-primary mr-1.5"></i>
+                            ¡Listo! Abriendo conversación en WhatsApp con COOMPAU...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PIE DE PÁGINA (FOOTER) ==================== -->
+    <footer class="bg-coompau-dark text-white pt-14 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/15">
+                <!-- Columna 1: Marca -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl overflow-hidden bg-white p-0.5">
+                            <svg viewBox="0 0 200 200" class="w-full h-full rounded-lg" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="200" height="200" fill="#00873B"/>
+                                <path d="M 88 55 L 62 55 C 37 55 24 72 24 96 C 24 120 37 137 62 137 L 88 137 L 88 116 L 64 116 C 50 116 44 108 44 96 C 44 84 50 76 64 76 L 88 76 Z" fill="#FFFFFF"/>
+                                <path d="M 94 166 L 94 96 C 94 69 112 52 138 52 C 164 52 178 69 178 95 C 178 121 164 137 138 137 L 122 137 L 122 117 L 136 117 C 150 117 157 108 157 95 C 157 82 150 73 136 73 C 122 73 114 82 114 96 L 114 166 Z" fill="#FFFFFF"/>
+                                <path d="M 66 74 L 51 104 L 62 104 L 62 112 L 70 112 L 70 104 L 81 104 Z" fill="#95C93D"/>
+                                <polygon points="66,83 57,99 75,99" fill="#00873B"/>
+                                <path d="M 136 74 L 121 104 L 132 104 L 132 112 L 140 112 L 140 104 L 151 104 Z" fill="#95C93D"/>
+                                <polygon points="136,83 127,99 145,99" fill="#00873B"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="block text-xl font-extrabold tracking-tight">COOMPAU</span>
+                            <span class="block text-xs text-coompau-lime">El Paujil, Caquetá</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-white/80 leading-relaxed">
+                        Cooperativa comprometida con el progreso económico, comercial y social de nuestros asociados y sus familias.
+                    </p>
+                </div>
+
+                <!-- Columna 2: Especialidades -->
+                <div>
+                    <h4 class="font-bold text-base text-coompau-lime mb-4">Especialidades</h4>
+                    <ul class="space-y-2 text-sm text-white/85">
+                        <li><a href="#especialidades" class="hover:text-coompau-lime transition">Créditos y Préstamos</a></li>
+                        <li><a href="#especialidades" class="hover:text-coompau-lime transition">Cuentas de Ahorro a la Vista</a></li>
+                        <li><a href="#especialidades" class="hover:text-coompau-lime transition">Motocicletas, Maquinaria Agrícola y SOAT</a></li>
+                        <li><a href="#especialidades" class="hover:text-coompau-lime transition">Asesoría Jurídica y Póliza Funeraria</a></li>
+                        <li><a href="#especialidades" class="hover:text-coompau-lime transition">Recreación y Deporte Comunitario</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 3: Contacto -->
+                <div>
+                    <h4 class="font-bold text-base text-coompau-lime mb-4">Contacto Directo</h4>
+                    <ul class="space-y-3 text-sm text-white/85">
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-location-dot text-coompau-lime"></i>
+                            <span>El Paujil, Caquetá - Colombia</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-phone text-coompau-lime"></i>
+                            <a href="tel:3215898914" class="hover:text-coompau-lime transition">321 589 8914</a>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-brands fa-whatsapp text-coompau-lime text-base"></i>
+                            <a href="https://wa.me/573215898914" target="_blank" rel="noopener noreferrer" class="hover:text-coompau-lime transition">+57 321 589 8914</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 text-center text-xs text-white/60">
+                <p>&copy; <span id="current-year"></span> COOMPAU - Todos los derechos reservados. El Paujil, Caquetá.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== BOTÓN FLOTANTE DE WHATSAPP ==================== -->
+    <a href="https://wa.me/573215898914?text=Hola%20COOMPAU,%20deseo%20informaci%C3%B3n%20sobre%20sus%20servicios." target="_blank" rel="noopener noreferrer" aria-label="Chatear por WhatsApp con COOMPAU" class="fixed bottom-5 right-5 z-50 bg-[#25D366] hover:bg-[#1ebe5d] text-white w-14 h-14 sm:w-auto sm:px-5 sm:h-14 rounded-full shadow-2xl flex items-center justify-center gap-2.5 transition-transform hover:scale-105">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+        <span class="hidden sm:inline font-bold text-sm">WhatsApp COOMPAU</span>
+    </a>
+
+    <!-- ==================== LÓGICA JAVASCRIPT ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Actualizar año actual en el footer
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // 1. Menú móvil desplegable
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // 2. Filtro de especialidades
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const serviceCards = document.querySelectorAll('.service-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Actualizar estilos de botones activos
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-coompau-primary', 'text-white', 'shadow-sm');
+                        b.classList.add('bg-coompau-light', 'text-coompau-dark');
+                    });
+                    btn.classList.remove('bg-coompau-light', 'text-coompau-dark');
+                    btn.classList.add('bg-coompau-primary', 'text-white', 'shadow-sm');
+
+                    const selectedFilter = btn.getAttribute('data-filter');
+
+                    serviceCards.forEach(card => {
+                        if (selectedFilter === 'todos' || card.getAttribute('data-category') === selectedFilter) {
+                            card.classList.remove('hidden');
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            // 3. Simulador Interactivo de Crédito
+            const creditTypeSelect = document.getElementById('credit-type');
+            const amountRange = document.getElementById('amount-range');
+            const monthsRange = document.getElementById('months-range');
+
+            const amountDisplay = document.getElementById('amount-display');
+            const monthsDisplay = document.getElementById('months-display');
+            const monthlyPaymentEl = document.getElementById('monthly-payment');
+
+            const summaryLineEl = document.getElementById('summary-line');
+            const summaryAmountEl = document.getElementById('summary-amount');
+            const summaryMonthsEl = document.getElementById('summary-months');
+            const whatsappSimBtn = document.getElementById('whatsapp-sim-btn');
+
+            // Formateador de moneda colombiana (COP)
+            const formatCOP = (value) => {
+                return '$ ' + Math.round(value).toLocaleString('es-CO');
+            };
+
+            const updateSimulator = () => {
+                const amount = parseFloat(amountRange.value);
+                const months = parseInt(monthsRange.value, 10);
+                const selectedOption = creditTypeSelect.options[creditTypeSelect.selectedIndex];
+                const monthlyRatePercent = parseFloat(selectedOption.getAttribute('data-rate'));
+                const lineName = selectedOption.text;
+
+                // Fórmula de cuota fija mensual (anualidad)
+                const r = monthlyRatePercent / 100;
+                const monthlyPayment = (amount * r) / (1 - Math.pow(1 + r, -months));
+
+                // Actualizar textos en pantalla
+                const formattedAmount = formatCOP(amount);
+                const formattedPayment = formatCOP(monthlyPayment);
+
+                amountDisplay.textContent = formattedAmount;
+                monthsDisplay.textContent = `${months} meses`;
+                monthlyPaymentEl.textContent = formattedPayment;
+
+                summaryLineEl.textContent = lineName;
+                summaryAmountEl.textContent = formattedAmount;
+                summaryMonthsEl.textContent = `${months} meses`;
+
+                // Construir enlace dinámico a WhatsApp con los datos simulados
+                const message = `Hola COOMPAU, hice una simulación en su página web:\n• Línea: ${lineName}\n• Monto: ${formattedAmount}\n• Plazo: ${months} meses\n• Cuota estimada: ${formattedPayment}\nMe gustaría recibir asesoría.`;
+                whatsappSimBtn.href = `https://wa.me/573215898914?text=${encodeURIComponent(message)}`;
+            };
+
+            creditTypeSelect.addEventListener('change', updateSimulator);
+            amountRange.addEventListener('input', updateSimulator);
+            monthsRange.addEventListener('input', updateSimulator);
+
+            // Inicializar valores del simulador al cargar
+            updateSimulator();
+
+            // 4. Formulario de contacto conectado a WhatsApp
+            const contactForm = document.getElementById('contact-form');
+            const formFeedback = document.getElementById('form-feedback');
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                try {
+                    const name = document.getElementById('user-name').value.trim();
+                    const phone = document.getElementById('user-phone').value.trim();
+                    const service = document.getElementById('user-service').value;
+                    const detail = document.getElementById('user-message').value.trim();
+
+                    let waText = `Hola COOMPAU, mi nombre es *${name}* (Tel: ${phone}).\nEstoy interesado(a) en: *${service}*.`;
+                    if (detail) {
+                        waText += `\nDetalle: ${detail}`;
+                    }
+
+                    const waUrl = `https://wa.me/573215898914?text=${encodeURIComponent(waText)}`;
+                    formFeedback.classList.remove('hidden');
+                    window.open(waUrl, '_blank', 'noopener,noreferrer');
+                } catch (error) {
+                    console.error('Error al procesar el formulario:', error);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
